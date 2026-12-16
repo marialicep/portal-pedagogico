@@ -1,16 +1,29 @@
-# React + Vite
+# Portal Pedagógico — Coordenação Fundamental II
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida em **React** e **Tailwind CSS** para centralizar a rotina de entregas pedagógicas e comunicados entre a coordenação escolar e os professores do Ensino Fundamental II.
 
-Currently, two official plugins are available:
+🔗 **Acesse o projeto online:** 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Área do Professor (`/professores`)
+- **Envio categorizado de documentos:** Upload separado para **Planejamentos**, **Provas** e **Calendários**.
+- **Organização por bimestre:** Seleção do bimestre de referência (`1º` ao `4º Bimestre`), criando ou direcionando automaticamente o arquivo para a subpasta correspondente no Google Drive.
+- **Compartilhamento automático:** O arquivo enviado é compartilhado com o e-mail informado pelo professor para facilitar feedbacks e revisões diretas no documento.
+- **Padronização de nomes e validação:** Validação de extensão (`.pdf`, `.doc`, `.docx`, `.xls`, `.xlsx`) e tamanho máximo antes do envio, além de renomeação automática com disciplina, bimestre e nome do docente.
 
-## Expanding the ESLint configuration
+### Área da Coordenação (`/coordenacao`)
+- **Acesso protegido por senha:** Validação no front-end e no back-end (Google Apps Script via `PropertiesService`) antes de liberar o disparo de comunicados.
+- **Disparo de comunicados:** Envio de avisos por **e-mail** em cópia oculta (`BCC`) a partir da lista de docentes cadastrada no Google Sheets e geração de mensagem formatada para encaminhamento rápido no **WhatsApp**.
+- **Histórico de atividades (Log):** Registro automático de data/hora, tipo de envio, responsável, disciplina e link direto do arquivo em uma aba de log no Google Sheets.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Tecnologias Utilizadas
+
+- **Front-end:** React, Vite, Tailwind CSS, React Router DOM
+- **Integração e Automação:** Google Apps Script (Web App)
+- **Armazenamento e Dados:** Google Drive API (`DriveApp`), Google Sheets API (`SpreadsheetApp`) e `MailApp`
+- **Hospedagem:** Vercel / Netlify
