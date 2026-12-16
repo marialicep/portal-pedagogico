@@ -1,17 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-    /*     --color-peach: #F7C59F;
-        --color-tangerine: #FF6B35; */
-        /*     --color-sage-green: #679436;
-            --color-light-green: #c5ecac; */
-    --color-background: #EFEFD0;
-    --color-dark-blue: #004E89;
-    --color-blue: #84d2f6;
-    --color-base-text: #252422;
+    --color-background-dark: #CCC5B9;
+    --color-background: #FFFCF2;
+    --color-dark: #403D39;
+    --color-highlight: #EB5E28;
+    --color-tinta: #252422;
 }
 
 * {
     box-sizing: border-box;
     font-family: "IBM Plex Serif", serif;
+    font-stretch: 125%;
 }

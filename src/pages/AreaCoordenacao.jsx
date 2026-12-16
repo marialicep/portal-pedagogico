@@ -75,18 +75,18 @@ export default function AreaCoordenacao() {
   if (!autenticada) {
     return (
       <form onSubmit={handleDesbloquear} className="p-6 space-y-4">
-        <div>
-          <h2 className="text-base font-semibold text-slate-800">
+        <div className="flex flex-col items-center justify-center gap-4">
+          <h2 className="text-xl text-center font-semibold text-tinta bg-highlight/15 py-2 w-80 rounded-sm">
             Acesso restrito à coordenação
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-base text-tinta">
             Digite a senha para redigir e enviar comunicados.
           </p>
         </div>
 
         <div>
-          <label htmlFor="senha-coordenacao" className="block text-sm font-medium text-slate-700 mb-1">
-            Senha de acesso
+          <label htmlFor="senha-coordenacao" className="block text-base font-medium text-tinta mb-4">
+            Senha de acesso:
           </label>
           <input
             id="senha-coordenacao"
@@ -95,19 +95,19 @@ export default function AreaCoordenacao() {
             value={senhaDigitada}
             onChange={(e) => setSenhaDigitada(e.target.value)}
             placeholder="Digite a senha"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+            className="w-full rounded-lg border border-dark/50 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 focus:ring-dark"
           />
         </div>
 
         {erroSenha && (
-          <p role="alert" className="text-xs text-red-600 font-medium">
+          <p role="alert" className="text-sm text-highlight font-medium">
             {erroSenha}
           </p>
         )}
 
         <button
           type="submit"
-          className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors"
+          className="w-full bg-dark hover:bg-dark/90 text-background font-semibold py-2.5 px-4 rounded-sm transition-colors text-shadow-md text-lg"
         >
           Desbloquear área
         </button>
@@ -117,21 +117,21 @@ export default function AreaCoordenacao() {
 
   return (
     <div className="p-6 space-y-5">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <span className="text-xs font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">
+      <div className="flex items-center justify-between border-b border-background-dark/50 pb-4">
+        <span className="text-xs font-medium text-tinta bg-highlight/15 px-2.5 py-1 rounded-sm">
           Coordenação autenticada
         </span>
         <button
           type="button"
           onClick={handleBloquear}
-          className="text-xs font-medium text-slate-500 hover:text-slate-800 underline"
+          className="text-xs font-medium text-tinta hover:text-tinta/90 hover:text-sm underline"
         >
           Bloquear aba
         </button>
       </div>
 
       <div>
-        <label htmlFor="titulo-comunicado" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="titulo-comunicado" className="block text-base font-medium text-tinta mb-4">
           Título do Comunicado
         </label>
         <input
@@ -140,13 +140,13 @@ export default function AreaCoordenacao() {
           value={tituloComunicado}
           onChange={(e) => setTituloComunicado(e.target.value)}
           placeholder="Ex: Prazo de entrega das avaliações"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+          className="w-full rounded-sm border border-dark/50 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 focus:ring-dark"
         />
       </div>
 
       <div>
-        <label htmlFor="texto-comunicado" className="block text-sm font-medium text-slate-700 mb-1">
-          Mensagem
+        <label htmlFor="texto-comunicado" className="block text-base font-medium text-tinta mb-4">
+          Corpo do Comunicado
         </label>
         <textarea
           id="texto-comunicado"
@@ -154,23 +154,24 @@ export default function AreaCoordenacao() {
           value={textoComunicado}
           onChange={(e) => setTextoComunicado(e.target.value)}
           placeholder="Escreva aqui as orientações para os professores..."
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+          className="w-full rounded-lg border border-dark/50 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 focus:ring-dark"
         />
       </div>
 
       {statusComunicado && (
-        <div role="status" className="p-3 rounded-lg bg-emerald-50 text-emerald-800 text-sm border border-emerald-200">
+        <div role="status" className="p-3 rounded-sm bg-background-dark/20 text-tinta text-sm border border-dark">
           {statusComunicado}
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 items-center justify-center pt-2">
         <button
           type="button"
           onClick={handleWhatsApp}
           disabled={!tituloComunicado.trim() || !textoComunicado.trim()}
-          className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-slate-300 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors"
+          className="flex justify-center items-center gap-3 bg-green-600 hover:bg-green-700 disabled:bg-slate-300 text-background text-shadow-md font-semibold min-w-[50%] py-2.5 rounded-sm transition-colors"
         >
+          <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-5 h-5" />
           Encaminhar via WhatsApp
         </button>
 
@@ -178,9 +179,10 @@ export default function AreaCoordenacao() {
           type="button"
           onClick={handleEnviarEmail}
           disabled={!tituloComunicado.trim() || !textoComunicado.trim() || enviandoEmail}
-          className="flex-1 bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors"
+          className="flex justify-center items-center gap-3 bg-dark hover:bg-dark/90 disabled:bg-slate-300 text-background text-shadow-md font-semibold min-w-[50%] py-2.5 rounded-sm transition-colors"
         >
-          {enviandoEmail ? 'Enviando...' : 'Disparar por E-mail'}
+          <img src="/gmail-icon.png" alt="E-mail" className="w-5 h-5" />
+          {enviandoEmail ? 'Enviando...' : 'Encaminhar via E-mail'}
         </button>
       </div>
     </div>

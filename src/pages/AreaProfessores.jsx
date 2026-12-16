@@ -25,7 +25,7 @@ function validarArquivo(file) {
   const nomeLower = file.name.toLowerCase();
   const extensaoValida = EXTENSOES_PERMITIDAS.some((ext) => nomeLower.endsWith(ext));
   if (!extensaoValida) {
-    return `Formato não permitido. Use: ${EXTENSOES_PERMITIDAS.join(', ')}.`;
+    return `Esse formato não é permitido. Use: ${EXTENSOES_PERMITIDAS.join(', ')}.`;
   }
 
   if (file.size > TAMANHO_MAXIMO_BYTES) {
@@ -135,7 +135,7 @@ export default function AreaProfessores() {
   return (
     <form onSubmit={handleEnvioArquivo} className="p-6 space-y-5">
       <div>
-        <span className="block text-sm font-medium text-slate-700 mb-2">
+        <span className="block text-base font-medium text-tinta mb-4">
           O que você deseja enviar?
         </span>
         <div className="grid grid-cols-3 gap-3">
@@ -144,10 +144,10 @@ export default function AreaProfessores() {
               type="button"
               key={item.id}
               onClick={() => setCategoria(item.id)}
-              className={`py-2.5 px-3 rounded-lg border text-sm font-medium transition-all ${
+              className={`py-2.5 px-3 rounded-sm border text-base font-medium transition-all ${
                 categoria === item.id
-                  ? 'bg-emerald-50 border-emerald-600 text-emerald-800 ring-1 ring-emerald-600'
-                  : 'border-slate-300 text-slate-600 hover:bg-slate-50'
+                  ? 'bg-background-dark/20 border-dark text-tinta ring-1 ring-dark'
+                  : 'border-dark/50 text-tinta/50 hover:bg-background-dark/10 hover:text-tinta/70 hover:border-dark/70'
               }`}
             >
               {item.label}
@@ -157,14 +157,14 @@ export default function AreaProfessores() {
       </div>
 
       <div>
-        <label htmlFor="select-bimestre" className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor="select-bimestre" className="block text-base font-medium text-tinta mb-4">
           Bimestre de referência
         </label>
         <select
           id="select-bimestre"
           value={bimestre}
           onChange={(e) => setBimestre(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+          className="w-full rounded-sm border border-dark/50 bg-background-dark/20 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 ring-dark-blue"
         >
           {BIMESTRES.map((item) => (
             <option key={item.id} value={item.id}>
@@ -176,8 +176,8 @@ export default function AreaProfessores() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="nome-professor" className="block text-sm font-medium text-slate-700 mb-1">
-            Nome do Professor(a)
+          <label htmlFor="nome-professor" className="block text-base font-medium text-tinta mb-4">
+            Nome do Professor:
           </label>
           <input
             id="nome-professor"
@@ -186,13 +186,13 @@ export default function AreaProfessores() {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             placeholder="Ex: Ana Silva"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+            className="w-full rounded-sm border border-dark/50 bg-background-dark/20 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 ring-dark-blue"
           />
         </div>
 
         <div>
-          <label htmlFor="materia-professor" className="block text-sm font-medium text-slate-700 mb-1">
-            Disciplina / Matéria
+          <label htmlFor="materia-professor" className="block text-base font-medium text-tinta mb-4">
+            Disciplina:
           </label>
           <input
             id="materia-professor"
@@ -201,14 +201,14 @@ export default function AreaProfessores() {
             value={materia}
             onChange={(e) => setMateria(e.target.value)}
             placeholder="Ex: Matemática"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+            className="w-full rounded-sm border border-dark/50 bg-background-dark/20 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 ring-dark-blue"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="email-professor" className="block text-sm font-medium text-slate-700 mb-1">
-          E-mail (para compartilhamento e feedback)
+        <label htmlFor="email-professor" className="block text-base font-medium text-tinta mb-4">
+          E-mail (para compartilhamento e feedback):
         </label>
         <input
           id="email-professor"
@@ -217,13 +217,13 @@ export default function AreaProfessores() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="professor@escola.com"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
+          className="w-full rounded-sm border border-dark/50 bg-background-dark/20 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 ring-dark-blue"
         />
       </div>
 
       <div>
-        <label htmlFor="input-arquivo" className="block text-sm font-medium text-slate-700 mb-1">
-          Arquivo ({EXTENSOES_PERMITIDAS.join(', ')} — até {TAMANHO_MAXIMO_MB} MB)
+        <label htmlFor="input-arquivo" className="block text-base font-medium text-tinta mb-4">
+          Upload de arquivo ({EXTENSOES_PERMITIDAS.join(', ')} — até {TAMANHO_MAXIMO_MB} MB)
         </label>
         <input
           id="input-arquivo"
@@ -233,17 +233,17 @@ export default function AreaProfessores() {
           aria-invalid={Boolean(erroArquivo)}
           aria-describedby={erroArquivo ? 'erro-arquivo' : undefined}
           onChange={handleSelecionarArquivo}
-          className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
+          className="w-full text-sm text-tinta file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border file:text-sm file:font-semibold file:bg-background-dark/20 file:text-tinta hover:file:bg-background-dark/50 cursor-pointer"
         />
         {erroArquivo && (
-          <p id="erro-arquivo" role="alert" className="text-xs text-red-600 font-medium mt-1">
+          <p id="erro-arquivo" role="alert" className="text-sm text-highlight font-bold mt-1">
             {erroArquivo}
           </p>
         )}
       </div>
 
       {mensagemStatus && (
-        <div role="status" className="p-3 rounded-lg bg-emerald-50 text-emerald-800 text-sm border border-emerald-200">
+        <div role="status" className="p-3 rounded-sm bg-background-dark/20 text-tinta text-sm border border-dark">
           {mensagemStatus}
         </div>
       )}
@@ -251,7 +251,7 @@ export default function AreaProfessores() {
       <button
         type="submit"
         disabled={enviando || Boolean(erroArquivo)}
-        className="w-full bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-400 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors"
+        className="w-full text-lg font-semibold text-shadow-md bg-dark hover:bg-dark/90 text-background py-2.5 px-4 rounded-sm transition-colors disabled:cursor-not-allowed disabled:bg-slate-400 disabled:text-slate-200"
       >
         {enviando ? 'Enviando para a nuvem...' : 'Enviar documento'}
       </button>
