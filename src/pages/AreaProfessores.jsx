@@ -13,6 +13,18 @@ const BIMESTRES = [
   { id: '4-bimestre', label: '4º Bimestre' }
 ];
 
+const DISCIPLINAS_FUNDAMENTAL_II = [
+  'Língua Portuguesa',
+  'Matemática',
+  'Ciências',
+  'História',
+  'Geografia',
+  'Arte',
+  'Educação Física',
+  'Língua Inglesa',
+  'Ensino Religioso'
+];
+
 const EXTENSOES_PERMITIDAS = ['.pdf', '.doc', '.docx', '.xls', '.xlsx'];
 const TAMANHO_MAXIMO_MB = 8;
 const TAMANHO_MAXIMO_BYTES = TAMANHO_MAXIMO_MB * 1024 * 1024;
@@ -194,15 +206,20 @@ export default function AreaProfessores() {
           <label htmlFor="materia-professor" className="block text-base font-medium text-tinta mb-4">
             Disciplina:
           </label>
-          <input
-            id="materia-professor"
-            type="text"
-            required
-            value={materia}
-            onChange={(e) => setMateria(e.target.value)}
-            placeholder="Ex: Matemática"
+          <select
+    id="select-materia"
+    required
+    value={materia}
+    onChange={(e) => setMateria(e.target.value)}
             className="w-full rounded-sm border border-dark/50 bg-background-dark/20 px-3 py-2 text-sm focus:outline-none focus:border-dark focus:ring-1 ring-dark-blue"
-          />
+          >
+            <option value="">Selecione a disciplina</option>
+            {DISCIPLINAS_FUNDAMENTAL_II.map((disciplina) => (
+              <option key={disciplina} value={disciplina}>
+                {disciplina}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -243,7 +260,7 @@ export default function AreaProfessores() {
       </div>
 
       {mensagemStatus && (
-        <div role="status" className="p-3 rounded-sm bg-background-dark/20 text-tinta text-sm border border-dark">
+        <div role="status" className="p-3 rounded-sm bg-green-100 text-green-800 text-sm border border-green-500">
           {mensagemStatus}
         </div>
       )}

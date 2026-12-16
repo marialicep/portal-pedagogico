@@ -159,7 +159,7 @@ export default function AreaCoordenacao() {
       </div>
 
       {statusComunicado && (
-        <div role="status" className="p-3 rounded-sm bg-background-dark/20 text-tinta text-sm border border-dark">
+        <div role="status" className="p-3 rounded-sm bg-green-100 text-green-800 text-sm border border-green-500">
           {statusComunicado}
         </div>
       )}
