@@ -9,7 +9,7 @@ export default function LayoutPortal() {
     }`;
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-11">
+    <div className="min-h-screen bg-background p-4">
       <div className="max-w-2xl mx-auto bg-white rounded-sm border-background border-2 overflow-hidden shadow-md">
         <header className=" bg-background-dark text-tinta p-12 flex items-center justify-center gap-6 shadow-xs">
         <img src="/livro-didatico.png" alt="Livro Didático" className="w-25 h-25" ></img>
